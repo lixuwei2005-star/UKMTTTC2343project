@@ -1,0 +1,59 @@
+<launch>
+  <arg name="gui" default="true"/>
+  <arg name="gzpose" default="-x 0.0 -y 0.0 -z 0.0 -R 0.0 -P 0.0 -Y 0.0"/>
+
+  <arg name="arm" default="true"/>
+  <arg name="end_effector" default="pal-gripper"/>
+  <arg name="ft_sensor" default="false"/>
+  <arg name="laser_model" default="sick-571"/>
+  <arg name="camera_model" default="orbbec-astra"/>
+
+  <env name="GAZEBO_MODEL_PATH" value="$(find inventory_inspection)/models:$(find aws_robomaker_small_warehouse_world)/models:$(optenv GAZEBO_MODEL_PATH)"/>
+  <env name="GAZEBO_PLUGIN_PATH" value="$(env HOME)/tiago_public_ws/devel/lib:$(optenv GAZEBO_PLUGIN_PATH)"/>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find aws_robomaker_small_warehouse_world)/worlds/small_warehouse.world"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="headless" value="false"/>
+    <arg name="debug" value="false"/>
+    <arg name="verbose" value="true"/>
+  </include>
+
+  <include file="$(find tiago_gazebo)/launch/tiago_spawn.launch">
+    <arg name="arm" value="$(arg arm)"/>
+    <arg name="end_effector" value="$(arg end_effector)"/>
+    <arg name="ft_sensor" value="$(arg ft_sensor)"/>
+    <arg name="laser_model" value="$(arg laser_model)"/>
+    <arg name="camera_model" value="$(arg camera_model)"/>
+    <arg name="gzpose" value="$(arg gzpose)"/>
+  </include>
+
+  <include file="$(find tiago_gazebo)/launch/simulation_tiago_bringup.launch">
+    <arg name="arm" value="$(arg arm)"/>
+    <arg name="end_effector" value="$(arg end_effector)"/>
+    <arg name="ft_sensor" value="$(arg ft_sensor)"/>
+    <arg name="laser_model" value="$(arg laser_model)"/>
+    <arg name="camera_model" value="$(arg camera_model)"/>
+    <arg name="public_sim" value="true"/>
+  </include>
+
+  <param name="mobile_base_controller/base_frame_id" value="base_footprint"/>
+  <param name="mobile_base_controller/odom_frame_id" value="odom"/>
+  <param name="mobile_base_controller/enable_odom_tf" value="true"/>
+
+  <!-- QR shelf signs: 6 thin printed plates ~5 mm off each shelf face, 1.2 m -->
+  <node name="spawn_qr_sign_shelf_01" pkg="gazebo_ros" type="spawn_model"
+        args="-sdf -file $(find inventory_inspection)/models/qr_signs/qr_sign_shelf_01.sdf -model qr_sign_shelf_01 -x 2.765 -y 0.579 -z 1.2"/>
+  <node name="spawn_qr_sign_shelf_02" pkg="gazebo_ros" type="spawn_model"
+        args="-sdf -file $(find inventory_inspection)/models/qr_signs/qr_sign_shelf_02.sdf -model qr_sign_shelf_02 -x 2.765 -y -1.243 -z 1.2"/>
+  <node name="spawn_qr_sign_shelf_03" pkg="gazebo_ros" type="spawn_model"
+        args="-sdf -file $(find inventory_inspection)/models/qr_signs/qr_sign_shelf_03.sdf -model qr_sign_shelf_03 -x 2.765 -y -3.039 -z 1.2"/>
+  <node name="spawn_qr_sign_shelf_04" pkg="gazebo_ros" type="spawn_model"
+        args="-sdf -file $(find inventory_inspection)/models/qr_signs/qr_sign_shelf_04.sdf -model qr_sign_shelf_04 -x 2.765 -y -4.827 -z 1.2"/>
+  <node name="spawn_qr_sign_shelf_05" pkg="gazebo_ros" type="spawn_model"
+        args="-sdf -file $(find inventory_inspection)/models/qr_signs/qr_sign_shelf_05.sdf -model qr_sign_shelf_05 -x 2.765 -y -6.751 -z 1.2"/>
+  <node name="spawn_qr_sign_shelf_06" pkg="gazebo_ros" type="spawn_model"
+        args="-sdf -file $(find inventory_inspection)/models/qr_signs/qr_sign_shelf_06.sdf -model qr_sign_shelf_06 -x 2.765 -y -8.665 -z 1.2"/>
+</launch>

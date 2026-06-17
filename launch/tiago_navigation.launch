@@ -1,0 +1,39 @@
+<launch>
+  <arg name="map" default="$(find inventory_inspection)/maps/tiago_warehouse_map.yaml"/>
+  <arg name="rviz" default="true"/>
+
+  <node pkg="map_server" type="map_server" name="map_server"
+        args="$(arg map)"/>
+
+  <node pkg="topic_tools" type="relay" name="scan_relay" args="scan_raw scan"/>
+
+  <!-- Ground-truth localization replaces AMCL.
+       Sim is slow (RTF ~0.25) and AMCL was diverging, causing move_base
+       to ABORT mid-goal. The map frame already equals the Gazebo world
+       frame (origin [-8,-11,0]), so we publish map->odom directly from
+       /gazebo/model_states. /amcl_pose is republished so the Web UI is
+       unchanged. -->
+  <node pkg="inventory_inspection" type="gt_localization.py"
+        name="gt_localization" output="screen">
+    <param name="model_name"      value="tiago"/>
+    <param name="base_frame"      value="base_footprint"/>
+    <param name="odom_frame"      value="odom"/>
+    <param name="map_frame"       value="map"/>
+    <param name="publish_rate_hz" value="30.0"/>
+  </node>
+
+  <include file="$(find tiago_2dnav)/launch/move_base.launch">
+    <arg name="public_sim" value="true"/>
+    <arg name="local_planner" value="dwa"/>
+    <arg name="base_type" value="pmb2"/>
+  </include>
+
+  <node pkg="rviz" type="rviz" name="rviz" if="$(arg rviz)"
+        args="-d $(find tiago_2dnav)/config/rviz/navigation_public_sim.rviz"/>
+
+  <node name="qr_scanner" pkg="inventory_inspection" type="qr_scanner.py"
+        output="screen">
+    <param name="scan_rate" value="2.0"/>
+    <param name="image_topic" value="/xtion/rgb/image_raw"/>
+  </node>
+</launch>

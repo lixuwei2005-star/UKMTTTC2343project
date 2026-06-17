@@ -1,0 +1,11 @@
+build/
+devel/
+install/
+*.pyc
+__pycache__/
+*.bak
+*_bak
+*.swp
+.vscode/
+.idea/
+.DS_Store

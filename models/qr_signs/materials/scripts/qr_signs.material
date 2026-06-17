@@ -1,0 +1,117 @@
+// QR shelf-sign materials. Lighting is disabled so the texture is rendered
+// at full brightness regardless of the warehouse ambient/sun, keeping the
+// black/white modules at maximum contrast for the RGB camera.
+
+material QrSigns/Shelf01
+{
+  receive_shadows off
+  technique
+  {
+    pass
+    {
+      lighting off
+      ambient 1 1 1 1
+      diffuse 1 1 1 1
+      texture_unit
+      {
+        texture qr_shelf_01.png
+        filtering anisotropic
+      }
+    }
+  }
+}
+
+material QrSigns/Shelf02
+{
+  receive_shadows off
+  technique
+  {
+    pass
+    {
+      lighting off
+      ambient 1 1 1 1
+      diffuse 1 1 1 1
+      texture_unit
+      {
+        texture qr_shelf_02.png
+        filtering anisotropic
+      }
+    }
+  }
+}
+
+material QrSigns/Shelf03
+{
+  receive_shadows off
+  technique
+  {
+    pass
+    {
+      lighting off
+      ambient 1 1 1 1
+      diffuse 1 1 1 1
+      texture_unit
+      {
+        texture qr_shelf_03.png
+        filtering anisotropic
+      }
+    }
+  }
+}
+
+material QrSigns/Shelf04
+{
+  receive_shadows off
+  technique
+  {
+    pass
+    {
+      lighting off
+      ambient 1 1 1 1
+      diffuse 1 1 1 1
+      texture_unit
+      {
+        texture qr_shelf_04.png
+        filtering anisotropic
+      }
+    }
+  }
+}
+
+material QrSigns/Shelf05
+{
+  receive_shadows off
+  technique
+  {
+    pass
+    {
+      lighting off
+      ambient 1 1 1 1
+      diffuse 1 1 1 1
+      texture_unit
+      {
+        texture qr_shelf_05.png
+        filtering anisotropic
+      }
+    }
+  }
+}
+
+material QrSigns/Shelf06
+{
+  receive_shadows off
+  technique
+  {
+    pass
+    {
+      lighting off
+      ambient 1 1 1 1
+      diffuse 1 1 1 1
+      texture_unit
+      {
+        texture qr_shelf_06.png
+        filtering anisotropic
+      }
+    }
+  }
+}

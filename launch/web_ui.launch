@@ -1,0 +1,5 @@
+<launch>
+  <include file="$(find rosbridge_server)/launch/rosbridge_websocket.launch"/>
+
+  <node pkg="inventory_inspection" type="serve_web.py" name="web_server" output="screen"/>
+</launch>

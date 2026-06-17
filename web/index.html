@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warehouse Inspection Robot</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="roslib.min.js"></script>
+</head>
+<body>
+  <div class="bg-aura" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="dashboard-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🤖</span>
+        <div class="brand-text">
+          <h1>Warehouse Inspection Robot</h1>
+          <span class="brand-sub">Autonomous Inventory · ROS Control Center</span>
+        </div>
+      </div>
+      <div id="connectionIndicator" class="connection-indicator disconnected" aria-live="polite">
+        <span class="connection-pulse" aria-hidden="true"></span>
+        <span id="connectionEmoji" class="connection-emoji">🔴</span>
+        <span id="connectionText">disconnected</span>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <section class="panel shelf-panel" aria-labelledby="shelfPanelTitle">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Inventory Targets</p>
+            <h2 id="shelfPanelTitle">Shelves</h2>
+          </div>
+          <span class="panel-meta">6 locations</span>
+        </div>
+        <div id="shelfGrid" class="shelf-grid" aria-live="polite"></div>
+      </section>
+
+      <aside class="panel status-panel" aria-labelledby="statusPanelTitle">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Live Telemetry</p>
+            <h2 id="statusPanelTitle">Robot Status</h2>
+          </div>
+        </div>
+
+        <div class="status-block">
+          <span class="status-label">Current Position</span>
+          <div class="position-readout">
+            <span class="pos-cell">
+              <span class="pos-key">x</span>
+              <strong id="currentX">--</strong>
+            </span>
+            <span class="pos-cell">
+              <span class="pos-key">y</span>
+              <strong id="currentY">--</strong>
+            </span>
+            <span class="pos-cell">
+              <span class="pos-key">yaw</span>
+              <strong id="currentYaw">--</strong>
+            </span>
+          </div>
+        </div>
+
+        <div class="status-block">
+          <span class="status-label">Target</span>
+          <div class="target-readout">
+            <strong id="targetName">No target selected</strong>
+            <span id="targetCoordinates">Click a shelf card to navigate</span>
+          </div>
+        </div>
+
+        <div class="status-block split-row">
+          <span class="status-label">Navigation State</span>
+          <span id="navStateChip" class="state-chip idle">IDLE</span>
+        </div>
+
+        <div class="status-block split-row">
+          <span class="status-label">Distance to Goal</span>
+          <strong id="distanceToGoal" class="distance-value">-- m</strong>
+        </div>
+
+        <div class="status-block split-row">
+          <span class="status-label">Connection</span>
+          <strong id="connectionStatus">Disconnected</strong>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="control-panel">
+      <button id="emergencyStopBtn" class="emergency-stop" type="button" aria-label="Emergency Stop">
+        <span class="estop-icon" aria-hidden="true">■</span>
+        <span class="estop-label">EMERGENCY<br>STOP</span>
+      </button>
+      <section class="panel activity-panel" aria-labelledby="activityLogTitle">
+        <div class="activity-header">
+          <div>
+            <p class="eyebrow">System Timeline</p>
+            <h2 id="activityLogTitle">Activity Log</h2>
+          </div>
+          <span id="logCount" class="panel-meta">0 events</span>
+        </div>
+        <div id="activityLog" class="activity-log" aria-live="polite"></div>
+      </section>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

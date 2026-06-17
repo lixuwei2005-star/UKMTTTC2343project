@@ -1,0 +1,40 @@
+# Shelf waypoints for warehouse inventory inspection
+# Coordinates in the 'map' frame from AMCL-localized tiago_warehouse_map
+# expected_status: full / empty / wrong_item / low_stock / unreadable_label
+
+shelves:
+  - shelf_id: "shelf_01"
+    x: 1.875
+    y: 0.579
+    yaw: 0.0
+    expected_status: "full"
+
+  - shelf_id: "shelf_02"
+    x: 1.875
+    y: -1.275
+    yaw: 0.011
+    expected_status: "full"
+
+  - shelf_id: "shelf_03"
+    x: 1.875
+    y: -3.075
+    yaw: 0.013
+    expected_status: "wrong_item"
+
+  - shelf_id: "shelf_04"
+    x: 1.875
+    y: -4.875
+    yaw: 0.017
+    expected_status: "full"
+
+  - shelf_id: "shelf_05"
+    x: 1.875
+    y: -6.775
+    yaw: 0.009
+    expected_status: "empty"
+
+  - shelf_id: "shelf_06"
+    x: 1.875
+    y: -8.675
+    yaw: 0.003
+    expected_status: "full"

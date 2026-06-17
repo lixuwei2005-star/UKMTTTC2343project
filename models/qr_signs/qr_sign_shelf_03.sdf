@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="qr_sign_shelf_03">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry>
+          <box>
+            <size>0.01 0.3 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <uri>model://qr_signs/materials/scripts</uri>
+            <uri>model://qr_signs/materials/textures</uri>
+            <name>QrSigns/Shelf03</name>
+          </script>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box>
+            <size>0.01 0.3 0.3</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>
